@@ -1,8 +1,8 @@
 # CS26B Paint Project
 
-**Name:**
+**Name: Zainab Kalsoom**
 
-**Roll Number:**
+**Roll Number: BSCS26068**
 
 **Deadline:** 16 December 2026
 
