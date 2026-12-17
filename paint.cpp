@@ -1,9 +1,81 @@
 #include "picture.h"
 #include "helper.h"
+#include "raylib.h"
 #include <iostream>
 using namespace std;
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
+void grey(Picture& img){
+int y=0;
+while (y<img.H){
+int x=0;
+while(x<img.W){
+int sum =img.pic[y][x][0]+ img.pic[y][x][1]+ img.pic[y][x][2];
+int pix=sum/3;
+img.pic[y][x][0]=pix;
+img.pic[y][x][1]=pix;
+img.pic[y][x][2]=pix;
+
+x++;
+}
+
+
+
+y++;
+}
+}
+
+void red(Picture& img){
+int y=0;
+while (y<img.H){
+int x=0;
+while(x<img.W){
+
+
+img.pic[y][x][1]=0;
+img.pic[y][x][2]=0;
+
+x++;
+}
+
+
+
+y++;
+}
+}
+
+void tint(Picture& img,int r,int g,int b){
+int y=0;
+
+while(y<img.H)
+{
+int x=0;
+while(x<img.W)
+{
+int nr=img.pic[y][x][0]+r;
+
+int ng=img.pic[y][x][1]+g;
+
+int nb=img.pic[y][x][2]+b;
+if(nr>255)
+{nr=255;}
+if(ng>255)
+{ng=255;}
+if(nb>255)
+{nb=255;}
+
+img.pic[y][x][0]=nr;
+img.pic[y][x][1]=ng;
+img.pic[y][x][2]=nb;
+
+
+x++;
+}
+y++;
+}
+}
+
+
 
 int main() {
     img.W = 400;
@@ -39,7 +111,21 @@ int main() {
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();
+            if(is_key_pressed('R')){
 
+                red(img);
+            }
+
+            if(is_key_pressed('J')){
+
+                grey(img);
+            }
+            if(is_key_pressed('T'))
+            {
+                tint(img,0,0,50);
+            }
+            
+            
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
             int dy = -2;
             while (dy <= 2) {
