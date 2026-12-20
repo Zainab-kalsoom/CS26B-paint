@@ -1,3 +1,5 @@
+//BSCS26068
+
 #include "picture.h"
 #include "helper.h"
 #include "raylib.h"
@@ -78,16 +80,16 @@ y++;
 
 
 int main() {
-    img.W = 400;
-    img.H = 300;
+    img.W = 800;
+    img.H = 600;
 
     int y = 0;
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            img.pic[y][x][0] = 30;
-            img.pic[y][x][1] = 120;
-            img.pic[y][x][2] = 220;
+            img.pic[y][x][0] = 255;
+            img.pic[y][x][1] = 255;
+            img.pic[y][x][2] = 255;
             x++;
         }
         y++;
@@ -96,6 +98,20 @@ int main() {
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {
+         if(is_key_pressed('R')){
+
+                red(img);
+            }
+
+            if(is_key_pressed('J')){
+
+                grey(img);
+            }
+            if(is_key_pressed('T'))
+            {
+                tint(img,0,0,50);
+            }
+            
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
@@ -111,20 +127,7 @@ int main() {
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();
-            if(is_key_pressed('R')){
-
-                red(img);
-            }
-
-            if(is_key_pressed('J')){
-
-                grey(img);
-            }
-            if(is_key_pressed('T'))
-            {
-                tint(img,0,0,50);
-            }
-            
+           
             
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
             int dy = -2;
